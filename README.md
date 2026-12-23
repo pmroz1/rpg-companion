@@ -1,59 +1,99 @@
-# RpgCompanion
+# RPG Companion
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+A Dungeons & Dragons 5e companion that runs in the browser. Players get a character sheet, and dungeon masters get a bestiary, session notes and a map editor.
 
-## Development server
+![Dungeon master view with scenes, notes and an Owlbear stat block](docs/images/dm-view.webp)
 
-To start a local development server, run:
+> **Work in progress.** The features below work today. See [Not finished yet](#not-finished-yet) for the gaps.
 
-```bash
-ng serve
-```
+## Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Character sheet**
+- Class, subclass, abilities, skills, hit points, armor class, spell slots, spells, coins, languages and notes
+- Your own portrait image
+- Saves automatically in your browser
+- Right-click the sheet to export the character as JSON, or to open some sections fullscreen
 
-## Code scaffolding
+**Dungeon master view**
+- Searchable bestiary of 264 creatures with full stat blocks
+- Private notes, saved with the session
+- Ambient sound from your own audio files
+- Party list, loaded from a session file
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+**Map editor**
+- Grid map with monster tokens and text labels that you can move around
 
-```bash
-ng generate component component-name
-```
+![Character sheet for a level 5 wizard](docs/images/character-sheet.webp)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+There is no server or account. Characters and sessions stay in your browser's local storage, so clearing site data deletes them.
 
-```bash
-ng generate --help
-```
+## Run it
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+You need Node.js 22, the version used in CI.
 
 ```bash
-ng test
+git clone https://github.com/pmroz1/rpg-companion.git
+cd rpg-companion
+npm ci
+npm start
 ```
 
-## Running end-to-end tests
+Then open http://localhost:4200. The dashboard is still a placeholder, so start from **Character Sheet** or **Game Session** in the menu. The character sheet needs a wide window, around 1900 px.
 
-For end-to-end (e2e) testing, run:
+## Session files
 
-```bash
-ng e2e
+Creating a session in the app starts with an empty party. To load one, save a file like this and choose **Game Session → Load Session**:
+
+```json
+{
+  "name": "The Lost Mine",
+  "notes": "Trapdoor behind the bar, DC 14 Perception.",
+  "playerCharacters": [
+    {
+      "name": "Aria Nightbreeze",
+      "race": "human",
+      "background": "acolyte",
+      "class": "wizard",
+      "subclass": "evoker",
+      "level": 5,
+      "xp": 6500
+    }
+  ]
+}
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+`notes` is optional. Every other field is required, though `class` and `subclass` can be `null`.
 
-## Additional Resources
+## Not finished yet
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Dashboard and player board
+- Initiative tracking, fog of war and showing maps to players
+- Actions, inventory, features and traits on the character sheet
+- Importing an exported character
+- Saving maps: they are lost when you leave the editor
+- More content: so far there is one race (human), two backgrounds and two spells
+- Armor class is not saved with the character
+
+## Development
+
+| Command | What it does |
+| :-- | :-- |
+| `npm start` | Development server |
+| `npm run build` | Production build |
+| `npm test` | Unit tests (Vitest) |
+| `npm run lint` | ESLint |
+| `npm run format` | Prettier |
+
+Built with Angular, PrimeNG, Tailwind CSS and Fabric.js.
+
+```text
+src/app/character-sheet   character sheet and its sections
+src/app/game-session      sessions and dungeon master view
+src/app/map-editor        grid map editor
+src/app/core              shared state, forms and session storage
+src/data                  D&D reference data: monsters, classes, weapons
+```
+
+## Contributors
+
+[pmroz1](https://github.com/pmroz1), [KajetanBilinski](https://github.com/KajetanBilinski), [RRobak](https://github.com/RRobak) and [Saniewski](https://github.com/Saniewski)
